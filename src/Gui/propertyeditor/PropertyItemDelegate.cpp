@@ -113,6 +113,7 @@ void PropertyItemDelegate::paint(
     if (index.column() == 1 && property && dynamic_cast<PropertyBoolItem*>(property)) {
         bool checked = index.data(Qt::EditRole).toBool();
         bool readonly = property->isReadOnly();
+        bool hasexpression = property->hasExpression();
 
         QStyle* style = option.widget ? option.widget->style() : QApplication::style();
         QPalette palette = option.widget ? option.widget->palette() : QApplication::palette();
@@ -120,6 +121,7 @@ void PropertyItemDelegate::paint(
         QStyleOptionButton checkboxOption;
 
         checkboxOption.state |= readonly ? QStyle::State_ReadOnly : QStyle::State_Enabled;
+        checkboxOption.state |= hasexpression ? QStyle::State_ReadOnly : QStyle::State_Enabled;
         checkboxOption.state |= checked ? QStyle::State_On : QStyle::State_Off;
 
         // draw the item (background etc.)
@@ -149,8 +151,12 @@ void PropertyItemDelegate::paint(
             option.rect.right() - (checkboxOption.rect.right() + spacing),
             checkboxOption.rect.height()
         );
-        if (readonly) {
+
+        if (readonly && !hasexpression) {
             painter->setPen(palette.color(QPalette::Disabled, QPalette::Text));
+        }
+        else if (hasexpression) {
+            painter->setPen(palette.color(QPalette::Link));
         }
         else {
             painter->setPen(palette.color(QPalette::Text));
