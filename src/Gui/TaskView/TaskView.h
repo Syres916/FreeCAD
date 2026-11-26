@@ -217,6 +217,7 @@ private:
     void setShownTaskInfo(std::vector<TaskInfo>::iterator infoIt);
 
     bool isIndexValid(TaskIndex index) const;
+    void isAcceptReject(App::Document* doc, bool accept);
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
