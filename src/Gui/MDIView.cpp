@@ -520,9 +520,9 @@ QString MDIView::buildWindowTitle() const
 {
     QString windowTitle;
     if (auto document = getAppDocument()) {
-    auto hGrp = App::GetApplication().GetParameterGroupByPath(
-        "User parameter:BaseApp/Preferences/MainWindow"
-    );
+        auto hGrp = App::GetApplication().GetParameterGroupByPath(
+            "User parameter:BaseApp/Preferences/MainWindow"
+        );
         bool MDIViewFileName = hGrp->GetBool("MDIViewFileName", false);
         if (MDIViewFileName && document->FileName.getStrValue() != "") {
             windowTitle.append(QString::fromStdString(document->FileName.getStrValue()));
